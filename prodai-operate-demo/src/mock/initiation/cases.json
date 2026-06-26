@@ -1,0 +1,42 @@
+[
+  {
+    "id": "CASE-01",
+    "name": "5G畅享套餐地市推广",
+    "productType": "5G套餐",
+    "revenue": 1200,
+    "result": "达成预期 108%",
+    "summary": "通过厅店+线上联合促销，转化率提升 2.3pt。"
+  },
+  {
+    "id": "CASE-02",
+    "name": "校园青春卡暑期专项",
+    "productType": "校园",
+    "revenue": 380,
+    "result": "基本达成",
+    "summary": "校园渠道覆盖不足导致略低于目标，后续加大驻点。"
+  },
+  {
+    "id": "CASE-03",
+    "name": "家庭融合宽带升级包",
+    "productType": "宽带",
+    "revenue": 860,
+    "result": "超额达成",
+    "summary": "续约礼包有效降低流失。"
+  },
+  {
+    "id": "CASE-04",
+    "name": "0元体验包试点",
+    "productType": "体验",
+    "revenue": 50,
+    "result": "风控叫停",
+    "summary": "触发 R-ZERO-001，改为小额体验金模式。"
+  },
+  {
+    "id": "CASE-05",
+    "name": "云电脑融合包",
+    "productType": "融合",
+    "revenue": 420,
+    "result": "达成",
+    "summary": "终端供货协调后渗透率回升。"
+  }
+]

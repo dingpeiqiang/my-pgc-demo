@@ -1,0 +1,16 @@
+{
+  "competitorBar": {
+    "categories": ["移动", "电信", "联通", "广电"],
+    "values": [42, 28, 22, 8]
+  },
+  "penetrationHeat": {
+    "cities": ["成都", "绵阳", "南充", "宜宾", "泸州"],
+    "values": [78, 82, 71, 69, 65]
+  },
+  "preferencePie": [
+    { "name": "流量导向", "value": 38 },
+    { "name": "家庭融合", "value": 27 },
+    { "name": "权益增值", "value": 22 },
+    { "name": "政企专线", "value": 13 }
+  ]
+}

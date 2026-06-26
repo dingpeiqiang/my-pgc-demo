@@ -1,0 +1,67 @@
+[
+  {
+    "id": "V001",
+    "productId": "PROD_015",
+    "productName": "0元流量体验包",
+    "ruleCode": "R-ZERO-001",
+    "ruleName": "零资费未备案",
+    "city": "泸州",
+    "cityCode": "5105",
+    "severity": "high",
+    "hitAt": "2026-06-20T09:12:00.000Z",
+    "status": "pending",
+    "taskId": "T002"
+  },
+  {
+    "id": "V002",
+    "productId": "PROD_015",
+    "productName": "0元流量体验包",
+    "ruleCode": "R-ZERO-001",
+    "ruleName": "零资费未备案",
+    "city": "烟台",
+    "cityCode": "3706",
+    "severity": "high",
+    "hitAt": "2026-06-21T14:30:00.000Z",
+    "status": "pending",
+    "taskId": "T002"
+  },
+  {
+    "id": "V003",
+    "productId": "PROD_011",
+    "productName": "流量加油包",
+    "ruleCode": "R-ROI-LOW",
+    "ruleName": "ROI 低于阈值",
+    "city": "达州",
+    "cityCode": "5117",
+    "severity": "medium",
+    "hitAt": "2026-06-18T11:00:00.000Z",
+    "status": "pending",
+    "taskId": "T001"
+  },
+  {
+    "id": "V004",
+    "productId": "PROD_009",
+    "productName": "咪咕音乐包",
+    "ruleCode": "R-ROI-LOW",
+    "ruleName": "ROI 低于阈值",
+    "city": "乐山",
+    "cityCode": "5111",
+    "severity": "medium",
+    "hitAt": "2026-06-15T16:45:00.000Z",
+    "status": "optimized",
+    "taskId": "T001"
+  },
+  {
+    "id": "V005",
+    "productId": "PROD_008",
+    "productName": "国际漫游包天",
+    "ruleCode": "R-PRICE-LOW",
+    "ruleName": "资费低于成本线",
+    "city": "成都",
+    "cityCode": "5101",
+    "severity": "high",
+    "hitAt": "2026-06-22T08:20:00.000Z",
+    "status": "pending",
+    "taskId": "T001"
+  }
+]

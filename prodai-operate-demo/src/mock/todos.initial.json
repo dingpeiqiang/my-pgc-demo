@@ -1,0 +1,62 @@
+[
+  {
+    "id": "TODO-001",
+    "title": "【高危】成都 5G 套餐转化率异动排查",
+    "type": "alert",
+    "priority": "high",
+    "status": "pending",
+    "createdAt": "2026-06-25T09:30:00",
+    "targetRoute": "/operation-monitor",
+    "targetQuery": { "alertId": "A001" }
+  },
+  {
+    "id": "TODO-002",
+    "title": "0元流量体验包泸州渠道专项稽核复核",
+    "type": "audit",
+    "priority": "high",
+    "status": "pending",
+    "createdAt": "2026-06-24T15:00:00",
+    "targetRoute": "/risk-audit",
+    "targetQuery": { "taskId": "T002" }
+  },
+  {
+    "id": "TODO-003",
+    "title": "校园青春卡新品立项审批",
+    "type": "initiation",
+    "priority": "medium",
+    "status": "pending",
+    "createdAt": "2026-06-23T10:20:00",
+    "targetRoute": "/product-initiation",
+    "targetQuery": { "step": "5" }
+  },
+  {
+    "id": "TODO-004",
+    "title": "宜宾家庭融合宽带流失率跟进",
+    "type": "alert",
+    "priority": "medium",
+    "status": "pending",
+    "createdAt": "2026-06-22T11:00:00",
+    "targetRoute": "/operation-monitor",
+    "targetQuery": { "alertId": "A002" }
+  },
+  {
+    "id": "TODO-005",
+    "title": "月度低效产品 TOP10 处置会签",
+    "type": "audit",
+    "priority": "medium",
+    "status": "pending",
+    "createdAt": "2026-06-21T09:00:00",
+    "targetRoute": "/risk-audit",
+    "targetQuery": { "taskId": "T001" }
+  },
+  {
+    "id": "TODO-006",
+    "title": "云电脑融合包南充渗透率复盘",
+    "type": "alert",
+    "priority": "low",
+    "status": "pending",
+    "createdAt": "2026-06-20T14:30:00",
+    "targetRoute": "/operation-monitor",
+    "targetQuery": { "alertId": "A007" }
+  }
+]

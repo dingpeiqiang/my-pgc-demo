@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    { "id": "PROD_001", "label": "5G畅享128", "category": "product" },
+    { "id": "PROD_015", "label": "0元体验包", "category": "product" },
+    { "id": "METRIC_CONV", "label": "套餐转化率", "category": "metric" },
+    { "id": "METRIC_CHURN", "label": "流失率", "category": "metric" },
+    { "id": "USER_HV", "label": "高价值存量", "category": "user" },
+    { "id": "RULE_CAL_001", "label": "统一口径v1", "category": "rule" },
+    { "id": "R-ZERO-001", "label": "0元风控", "category": "rule" },
+    { "id": "RISK_ARB", "label": "渠道套利", "category": "risk" },
+    { "id": "A001", "label": "告警A001", "category": "risk" }
+  ],
+  "edges": [
+    { "source": "PROD_001", "target": "METRIC_CONV", "label": "影响" },
+    { "source": "PROD_001", "target": "USER_HV", "label": "面向" },
+    { "source": "METRIC_CONV", "target": "RULE_CAL_001", "label": "口径" },
+    { "source": "PROD_015", "target": "R-ZERO-001", "label": "触发" },
+    { "source": "PROD_015", "target": "RISK_ARB", "label": "关联" },
+    { "source": "A001", "target": "PROD_001", "label": "归属" },
+    { "source": "A001", "target": "METRIC_CONV", "label": "指标" },
+    { "source": "METRIC_CHURN", "target": "PROD_001", "label": "监控" }
+  ],
+  "rulesOnEdge": {
+    "PROD_015-R-ZERO-001": "资费含0元须专项审批"
+  }
+}

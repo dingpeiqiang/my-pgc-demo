@@ -1,0 +1,5 @@
+{
+  "level": "province",
+  "name": "全省",
+  "chart": { "categories": ["成都", "绵阳", "南充", "宜宾", "其他"], "values": [28, 32, 18, 12, 10] }
+}

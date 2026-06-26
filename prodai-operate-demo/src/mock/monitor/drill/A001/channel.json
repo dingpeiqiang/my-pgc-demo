@@ -1,0 +1,5 @@
+{
+  "level": "channel",
+  "name": "营业厅",
+  "chart": { "categories": ["厅店A", "厅店B", "厅店C", "社会渠道"], "values": [35, 28, 22, 15] }
+}

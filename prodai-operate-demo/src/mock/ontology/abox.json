@@ -1,0 +1,135 @@
+{
+  "individuals": [
+    {
+      "id": "PROD_001",
+      "label": "5G畅享套餐128元",
+      "classId": "CLS_Product",
+      "status": "active",
+      "sourceSystem": "产商品中心",
+      "updatedAt": "2026-06-20T10:00:00",
+      "attributes": { "资费模式": "128元/月", "产品编码": "PROD_001", "在营状态": "在售" }
+    },
+    {
+      "id": "PROD_015",
+      "label": "0元流量体验包",
+      "classId": "CLS_Product",
+      "status": "active",
+      "sourceSystem": "产商品中心",
+      "updatedAt": "2026-06-18T14:30:00",
+      "attributes": { "资费模式": "0元体验", "产品编码": "PROD_015", "在营状态": "限投观察" }
+    },
+    {
+      "id": "PROD_003",
+      "label": "家庭融合宽带",
+      "classId": "CLS_Product",
+      "status": "active",
+      "sourceSystem": "产商品中心",
+      "updatedAt": "2026-06-19T09:00:00",
+      "attributes": { "资费模式": "融合定价", "产品编码": "PROD_003" }
+    },
+    {
+      "id": "IND_METRIC_CONV",
+      "label": "5G套餐转化率",
+      "classId": "CLS_Metric",
+      "status": "active",
+      "sourceSystem": "省经分",
+      "updatedAt": "2026-06-26T06:00:00",
+      "attributes": { "指标编码": "CONV_RATE_5G", "粒度": "日", "当前值": "12.6%" }
+    },
+    {
+      "id": "IND_METRIC_CHURN",
+      "label": "业务流失率",
+      "classId": "CLS_Metric",
+      "status": "active",
+      "sourceSystem": "省经分",
+      "updatedAt": "2026-06-26T06:00:00",
+      "attributes": { "指标编码": "CHURN_RATE", "粒度": "日", "当前值": "2.1%" }
+    },
+    {
+      "id": "IND_USER_HV",
+      "label": "高价值存量用户",
+      "classId": "CLS_UserSegment",
+      "status": "active",
+      "sourceSystem": "CRM",
+      "updatedAt": "2026-06-15T12:00:00",
+      "attributes": { "分群规模": "186万", "ARPU区间": "≥88元" }
+    },
+    {
+      "id": "IND_RULE_ZERO",
+      "label": "0元资费风控规则",
+      "classId": "CLS_BusinessRule",
+      "status": "active",
+      "sourceSystem": "风控中心",
+      "updatedAt": "2026-06-01T00:00:00",
+      "attributes": { "规则编码": "R-ZERO-001", "风险等级": "高" }
+    },
+    {
+      "id": "IND_RULE_CAL",
+      "label": "省市场部2024统一口径v1.0",
+      "classId": "CLS_DataCaliber",
+      "status": "active",
+      "sourceSystem": "数据治理",
+      "updatedAt": "2026-06-10T08:00:00",
+      "attributes": { "版本": "v1.0", "启用": "是" }
+    },
+    {
+      "id": "A001",
+      "label": "成都5G转化率异动告警",
+      "classId": "CLS_RiskEvent",
+      "status": "active",
+      "sourceSystem": "运营监控",
+      "updatedAt": "2026-06-25T09:12:00",
+      "attributes": { "告警等级": "高", "波动": "-18.6%", "地市": "成都" }
+    },
+    {
+      "id": "A003",
+      "label": "泸州0元包办理异动",
+      "classId": "CLS_RiskEvent",
+      "status": "active",
+      "sourceSystem": "运营监控",
+      "updatedAt": "2026-06-23T11:05:00",
+      "attributes": { "告警等级": "高", "波动": "+45.2%", "地市": "泸州" }
+    },
+    {
+      "id": "RISK_ARB_LZ",
+      "label": "泸州渠道套利风险",
+      "classId": "CLS_RiskEvent",
+      "status": "draft",
+      "sourceSystem": "风控推理",
+      "updatedAt": "2026-06-23T11:30:00",
+      "attributes": { "风险类型": "渠道套利", "关联产品": "PROD_015" }
+    },
+    {
+      "id": "CH_HALL",
+      "label": "自有营业厅",
+      "classId": "CLS_Channel",
+      "status": "active",
+      "sourceSystem": "渠道管理",
+      "updatedAt": "2026-06-01T00:00:00",
+      "attributes": { "渠道类型": "厅店" }
+    },
+    {
+      "id": "CH_APP",
+      "label": "中国移动APP",
+      "classId": "CLS_Channel",
+      "status": "active",
+      "sourceSystem": "渠道管理",
+      "updatedAt": "2026-06-01T00:00:00",
+      "attributes": { "渠道类型": "电子渠道" }
+    }
+  ],
+  "assertions": [
+    { "subjectId": "PROD_001", "propertyId": "OP_impacts", "objectId": "IND_METRIC_CONV" },
+    { "subjectId": "PROD_001", "propertyId": "OP_targets", "objectId": "IND_USER_HV" },
+    { "subjectId": "PROD_001", "propertyId": "OP_soldVia", "objectId": "CH_HALL" },
+    { "subjectId": "PROD_001", "propertyId": "OP_soldVia", "objectId": "CH_APP" },
+    { "subjectId": "IND_METRIC_CONV", "propertyId": "OP_measuredBy", "objectId": "IND_RULE_CAL" },
+    { "subjectId": "PROD_015", "propertyId": "OP_governedBy", "objectId": "IND_RULE_ZERO" },
+    { "subjectId": "PROD_015", "propertyId": "OP_triggers", "objectId": "A003" },
+    { "subjectId": "PROD_015", "propertyId": "OP_triggers", "objectId": "RISK_ARB_LZ" },
+    { "subjectId": "A001", "propertyId": "OP_instanceOf", "objectId": "PROD_001" },
+    { "subjectId": "A001", "propertyId": "OP_relatesAlert", "objectId": "IND_METRIC_CONV" },
+    { "subjectId": "A003", "propertyId": "OP_instanceOf", "objectId": "PROD_015" },
+    { "subjectId": "PROD_003", "propertyId": "OP_impacts", "objectId": "IND_METRIC_CHURN" }
+  ]
+}

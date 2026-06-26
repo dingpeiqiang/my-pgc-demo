@@ -1,0 +1,35 @@
+[
+  {
+    "id": "INIT-2025-0312",
+    "title": "5G畅享128档全省推广",
+    "productType": "5G套餐",
+    "cities": "成都、绵阳",
+    "revenue": 1200,
+    "riskLevel": "低",
+    "status": "已上线",
+    "submittedAt": "2025-03-12",
+    "approver": "张经理"
+  },
+  {
+    "id": "INIT-2025-0228",
+    "title": "校园青春卡2025春招",
+    "productType": "校园",
+    "cities": "全省",
+    "revenue": 380,
+    "riskLevel": "中",
+    "status": "审批中",
+    "submittedAt": "2025-02-28",
+    "approver": "—"
+  },
+  {
+    "id": "INIT-2025-0115",
+    "title": "0元体验包试点",
+    "productType": "体验",
+    "cities": "南充",
+    "revenue": 50,
+    "riskLevel": "高",
+    "status": "已驳回",
+    "submittedAt": "2025-01-15",
+    "approver": "李总监"
+  }
+]

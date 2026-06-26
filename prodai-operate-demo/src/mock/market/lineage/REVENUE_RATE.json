@@ -1,0 +1,8 @@
+{
+  "metricCode": "REVENUE_RATE",
+  "metricName": "营收转化率",
+  "source": "省经分主题层 / CRM 办理明细",
+  "caliber": "省市场部 2024 统一口径 v1.0",
+  "systems": ["BASS", "CRM", "计费"],
+  "ontologyEntities": ["PROD_001", "METRIC_CONV", "RULE_CAL_001"]
+}

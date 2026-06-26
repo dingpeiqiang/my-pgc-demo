@@ -1,0 +1,35 @@
+@use './variables.scss' as *;
+
+:root {
+  --color-primary: #{$color-primary};
+  --color-bg: #{$color-bg};
+  --radius-card: #{$radius-card};
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  color: $color-text;
+  background: $color-bg;
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+.card-panel {
+  background: $color-card;
+  border-radius: $radius-card;
+  box-shadow: $shadow-card;
+  padding: 16px 20px;
+}

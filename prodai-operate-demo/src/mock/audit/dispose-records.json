@@ -1,0 +1,13 @@
+[
+  {
+    "id": "D001",
+    "taskId": "T001",
+    "productId": "PROD_009",
+    "productName": "咪咕音乐包",
+    "disposeType": "optimize",
+    "comment": "调整渠道补贴结构，压缩低效触点投放",
+    "operator": "张敏",
+    "createdAt": "2026-06-16T10:00:00.000Z",
+    "ruleCode": "R-ROI-LOW"
+  }
+]

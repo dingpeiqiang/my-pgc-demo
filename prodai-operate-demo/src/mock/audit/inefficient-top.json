@@ -1,0 +1,7 @@
+[
+  { "productId": "PROD_011", "name": "流量加油包", "roi": 0.42, "revenue": 120 },
+  { "productId": "PROD_009", "name": "咪咕音乐包", "roi": 0.55, "revenue": 85 },
+  { "productId": "PROD_014", "name": "数字生活权益包", "roi": 0.61, "revenue": 200 },
+  { "productId": "PROD_008", "name": "国际漫游包天", "roi": 0.68, "revenue": 45 },
+  { "productId": "PROD_012", "name": "银发关爱卡", "roi": 0.72, "revenue": 90 }
+]

@@ -1,0 +1,98 @@
+{
+  "calibers": [
+    {
+      "id": "CAL-001",
+      "name": "省市场部 2024 统一口径",
+      "version": "v1.0",
+      "definition": "营收、转化、流失等指标按省公司市场部统一定义，日粒度 T+1 更新。",
+      "metricScope": "核心运营指标全集",
+      "enabled": true
+    },
+    {
+      "id": "CAL-002",
+      "name": "地市自助分析口径",
+      "version": "v0.9",
+      "definition": "地市本地试算口径，仅用于探索分析，不作为考核依据。",
+      "metricScope": "部分指标",
+      "enabled": false
+    }
+  ],
+  "thresholds": [
+    {
+      "id": "TH-001",
+      "metricCode": "CONV_RATE",
+      "metricName": "营收转化率",
+      "operator": "<=",
+      "threshold": -5,
+      "level": "medium"
+    },
+    {
+      "id": "TH-002",
+      "metricCode": "CONV_RATE",
+      "metricName": "套餐转化率",
+      "operator": "<=",
+      "threshold": -15,
+      "level": "high"
+    },
+    {
+      "id": "TH-003",
+      "metricCode": "CHURN_RATE",
+      "metricName": "业务流失率",
+      "operator": ">=",
+      "threshold": 10,
+      "level": "high"
+    },
+    {
+      "id": "TH-004",
+      "metricCode": "ZERO_FEE_VOL",
+      "metricName": "0元包办理量",
+      "operator": ">=",
+      "threshold": 30,
+      "level": "high"
+    }
+  ],
+  "riskRules": [
+    {
+      "id": "RR-001",
+      "code": "R-ZERO-001",
+      "name": "0元资费风控",
+      "conditionDesc": "资费模式包含「0元」或等价免费",
+      "level": "high",
+      "actionSuggestion": "限投/专项稽核/评估下线",
+      "enabled": true
+    },
+    {
+      "id": "RR-002",
+      "code": "R-ROI-LOW",
+      "name": "低效产品沉淀",
+      "conditionDesc": "连续3月 ROI 低于阈值且规模下滑",
+      "level": "medium",
+      "actionSuggestion": "优化或限投",
+      "enabled": true
+    },
+    {
+      "id": "RR-003",
+      "code": "R-REV-CAP",
+      "name": "预期营收容量比",
+      "conditionDesc": "预期营收/区域容量比 < 配置阈值",
+      "level": "medium",
+      "actionSuggestion": "调整目标或缩减投放",
+      "enabled": true
+    }
+  ],
+  "roles": [
+    {
+      "id": "ROLE-001",
+      "name": "省市场部运营",
+      "description": "全省产商品运营与监控",
+      "menuKeys": ["dashboard", "market", "initiation", "monitor", "audit", "ontology", "config"]
+    },
+    {
+      "id": "ROLE-002",
+      "name": "地市运营专员",
+      "description": "本地监控与立项申报",
+      "menuKeys": ["dashboard", "market", "initiation", "monitor", "ontology"]
+    }
+  ],
+  "riskCapacityRatioThreshold": 0.35
+}

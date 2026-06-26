@@ -1,0 +1,14 @@
+{
+  "productTotal": 1286,
+  "revenueConvRate": 12.8,
+  "churnRate": 2.1,
+  "highAlertCount": 3,
+  "inefficientProductCount": 24,
+  "deltas": {
+    "productTotal": 0.3,
+    "revenueConvRate": -0.2,
+    "churnRate": 0.1,
+    "highAlertCount": 1,
+    "inefficientProductCount": -2
+  }
+}

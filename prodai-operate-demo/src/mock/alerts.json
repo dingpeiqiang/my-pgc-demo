@@ -1,0 +1,242 @@
+[
+  {
+    "id": "A001",
+    "level": "high",
+    "metricName": "5G套餐转化率",
+    "productId": "PROD_001",
+    "productName": "5G畅享套餐128元",
+    "cityCode": "510100",
+    "cityName": "成都",
+    "changeRate": -18.6,
+    "occurredAt": "2026-06-25T09:12:00",
+    "aiDiagnosis": {
+      "rootCause": "成都地市线下厅店渠道近7日促销力度弱于竞品，叠加月末用户观望，导致套餐转化漏斗中段流失上升。",
+      "risk": "若持续3日，预计本月新增营收缺口约 320 万元，并可能触发连锁流失。",
+      "suggestion": "建议：① 针对高价值客群定向补贴；② 加强厅店话术与联合促销；③ 联动风控核查异常渠道办理。"
+    }
+  },
+  {
+    "id": "A002",
+    "level": "high",
+    "metricName": "业务流失率",
+    "productId": "PROD_003",
+    "productName": "家庭融合宽带",
+    "cityCode": "511400",
+    "cityName": "宜宾",
+    "changeRate": 12.4,
+    "occurredAt": "2026-06-24T16:40:00",
+    "aiDiagnosis": {
+      "rootCause": "宜宾部分区域竞对宽带提速降价，存量用户到期续约转化率下降。",
+      "risk": "中高：家庭融合 ARPU 下滑风险。",
+      "suggestion": "推出续约礼包；加强到期前 15 日外呼触达。"
+    }
+  },
+  {
+    "id": "A003",
+    "level": "high",
+    "metricName": "0元体验包办理量",
+    "productId": "PROD_015",
+    "productName": "0元流量体验包",
+    "cityCode": "510500",
+    "cityName": "泸州",
+    "changeRate": 45.2,
+    "occurredAt": "2026-06-23T11:05:00",
+    "aiDiagnosis": {
+      "rootCause": "疑似渠道套利：0元包办理集中在少数工号，后续无有效升档。",
+      "risk": "高：触发风控规则 R-ZERO-001。",
+      "suggestion": "立即限投并发起专项稽核扫描。"
+    }
+  },
+  {
+    "id": "A004",
+    "level": "medium",
+    "metricName": "营收转化率",
+    "productId": "PROD_002",
+    "productName": "5G畅享套餐88元",
+    "cityCode": "510700",
+    "cityName": "绵阳",
+    "changeRate": -6.8,
+    "occurredAt": "2026-06-25T08:20:00",
+    "aiDiagnosis": {
+      "rootCause": "绵阳线上投放素材点击率下降，落地页转化未同步优化。",
+      "risk": "中：影响周度新增。",
+      "suggestion": "A/B 测试落地页；调整投放人群包。"
+    }
+  },
+  {
+    "id": "A005",
+    "level": "medium",
+    "metricName": "用户规模净增",
+    "productId": "PROD_004",
+    "productName": "校园青春卡",
+    "cityCode": "510100",
+    "cityName": "成都",
+    "changeRate": -9.1,
+    "occurredAt": "2026-06-22T14:00:00",
+    "aiDiagnosis": {
+      "rootCause": "毕业季窗口期竞争加剧，校园渠道覆盖不足。",
+      "risk": "中。",
+      "suggestion": "加大校园驻点与联合权益包。"
+    }
+  },
+  {
+    "id": "A006",
+    "level": "medium",
+    "metricName": "ARPU",
+    "productId": "PROD_005",
+    "productName": "政企专线套餐",
+    "cityCode": "510600",
+    "cityName": "德阳",
+    "changeRate": -4.2,
+    "occurredAt": "2026-06-21T10:30:00",
+    "aiDiagnosis": {
+      "rootCause": "大单议价导致短期 ARPU 波动。",
+      "risk": "中低。",
+      "suggestion": "复核折扣审批链。"
+    }
+  },
+  {
+    "id": "A007",
+    "level": "medium",
+    "metricName": "渗透率",
+    "productId": "PROD_006",
+    "productName": "云电脑融合包",
+    "cityCode": "511300",
+    "cityName": "南充",
+    "changeRate": -5.5,
+    "occurredAt": "2026-06-20T09:00:00",
+    "aiDiagnosis": {
+      "rootCause": "终端供货延迟影响办理。",
+      "risk": "中。",
+      "suggestion": "协调供应链并推送预约办理。"
+    }
+  },
+  {
+    "id": "A008",
+    "level": "medium",
+    "metricName": "投诉率",
+    "productId": "PROD_007",
+    "productName": "视频会员联合包",
+    "cityCode": "511400",
+    "cityName": "宜宾",
+    "changeRate": 3.1,
+    "occurredAt": "2026-06-19T17:22:00",
+    "aiDiagnosis": {
+      "rootCause": "会员权益到账延迟引发咨询上升。",
+      "risk": "中。",
+      "suggestion": "优化权益发放批处理时效。"
+    }
+  },
+  {
+    "id": "A009",
+    "level": "low",
+    "metricName": "办理时长",
+    "productId": "PROD_008",
+    "productName": "国际漫游包天",
+    "cityCode": "510300",
+    "cityName": "自贡",
+    "changeRate": 8.0,
+    "occurredAt": "2026-06-25T07:50:00",
+    "aiDiagnosis": {
+      "rootCause": "系统批价步骤耗时略增。",
+      "risk": "低。",
+      "suggestion": "观察 48 小时，必要时工单跟进。"
+    }
+  },
+  {
+    "id": "A010",
+    "level": "low",
+    "metricName": "退订率",
+    "productId": "PROD_009",
+    "productName": "咪咕音乐包",
+    "cityCode": "511100",
+    "cityName": "乐山",
+    "changeRate": 2.2,
+    "occurredAt": "2026-06-18T12:00:00",
+    "aiDiagnosis": {
+      "rootCause": "月末自动续费提醒触达率波动。",
+      "risk": "低。",
+      "suggestion": "优化短信模板发送窗口。"
+    }
+  },
+  {
+    "id": "A011",
+    "level": "low",
+    "metricName": "激活率",
+    "productId": "PROD_010",
+    "productName": "物联网卡行业版",
+    "cityCode": "512000",
+    "cityName": "眉山",
+    "changeRate": -1.8,
+    "occurredAt": "2026-06-17T15:30:00",
+    "aiDiagnosis": {
+      "rootCause": "客户侧设备调试周期拉长。",
+      "risk": "低。",
+      "suggestion": "客户经理跟进激活。"
+    }
+  },
+  {
+    "id": "A012",
+    "level": "low",
+    "metricName": "复购率",
+    "productId": "PROD_011",
+    "productName": "流量加油包",
+    "cityCode": "511600",
+    "cityName": "达州",
+    "changeRate": -2.5,
+    "occurredAt": "2026-06-16T11:11:00",
+    "aiDiagnosis": {
+      "rootCause": "大流量套餐用户占比提升，加油包需求自然下降。",
+      "risk": "低。",
+      "suggestion": "交叉推荐权益产品。"
+    }
+  },
+  {
+    "id": "A013",
+    "level": "low",
+    "metricName": "渠道占比",
+    "productId": "PROD_012",
+    "productName": "银发关爱卡",
+    "cityCode": "510100",
+    "cityName": "成都",
+    "changeRate": 1.5,
+    "occurredAt": "2026-06-15T09:45:00",
+    "aiDiagnosis": {
+      "rootCause": "社区门店推广活动结束，渠道结构回归常态。",
+      "risk": "低。",
+      "suggestion": "维持现状，下月评估再投。"
+    }
+  },
+  {
+    "id": "A014",
+    "level": "low",
+    "metricName": "客诉解决时长",
+    "productId": "PROD_013",
+    "productName": "家庭安防云存储",
+    "cityCode": "510500",
+    "cityName": "泸州",
+    "changeRate": 4.0,
+    "occurredAt": "2026-06-14T13:20:00",
+    "aiDiagnosis": {
+      "rootCause": "周末工单积压。",
+      "risk": "低。",
+      "suggestion": "调配二线支撑人力。"
+    }
+  },
+  {
+    "id": "A015",
+    "level": "low",
+    "metricName": "页面转化率",
+    "productId": "PROD_014",
+    "productName": "数字生活权益包",
+    "cityCode": "510700",
+    "cityName": "绵阳",
+    "changeRate": -3.0,
+    "occurredAt": "2026-06-13T16:00:00",
+    "aiDiagnosis": {
+      "rootCause": "活动页加载性能在低端机型上略差。",
+      "risk": "低。",
+      "suggestion": "前端静态资源优化。"
+    }
+  }
+]

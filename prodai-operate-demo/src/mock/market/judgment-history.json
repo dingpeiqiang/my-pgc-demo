@@ -1,0 +1,35 @@
+[
+  {
+    "id": "MJ-2026-014",
+    "title": "全省5G套餐竞品与渗透周复盘",
+    "period": "近30天",
+    "productType": "5G套餐",
+    "city": "全省",
+    "caliber": "营收口径 v2.1",
+    "createdAt": "2026-06-20",
+    "conclusion": "移动份额领先，南充渗透偏低需加强渠道",
+    "status": "已用于立项"
+  },
+  {
+    "id": "MJ-2026-011",
+    "title": "宽带融合区域对标（二季度）",
+    "period": "近90天",
+    "productType": "宽带融合",
+    "city": "成都",
+    "caliber": "营收口径 v2.1",
+    "createdAt": "2026-06-08",
+    "conclusion": "竞对提速促销冲击融合 ARPU，建议权益捆绑",
+    "status": "已归档"
+  },
+  {
+    "id": "MJ-2026-009",
+    "title": "权益增值用户偏好专项",
+    "period": "近7天",
+    "productType": "权益增值",
+    "city": "全省",
+    "caliber": "流量口径 v1.3",
+    "createdAt": "2026-05-28",
+    "conclusion": "权益包渗透率提升，校园细分待专项策略",
+    "status": "已归档"
+  }
+]

@@ -1,0 +1,135 @@
+{
+  "classes": [
+    {
+      "id": "CLS_Product",
+      "label": "产品",
+      "labelEn": "Product",
+      "description": "在营或规划中的移动通信及融合类商品实体",
+      "icon": "Box",
+      "color": "#0066CC",
+      "instanceCount": 1286
+    },
+    {
+      "id": "CLS_Metric",
+      "label": "运营指标",
+      "labelEn": "Metric",
+      "description": "可度量、可监控的业务 KPI 与衍生指标",
+      "icon": "DataLine",
+      "color": "#52C41A",
+      "instanceCount": 342
+    },
+    {
+      "id": "CLS_UserSegment",
+      "label": "用户分群",
+      "labelEn": "UserSegment",
+      "description": "基于行为与价值的客群划分",
+      "icon": "User",
+      "color": "#722ED1",
+      "instanceCount": 86
+    },
+    {
+      "id": "CLS_BusinessRule",
+      "label": "业务规则",
+      "labelEn": "BusinessRule",
+      "description": "口径、风控、稽核等领域规则定义",
+      "icon": "Document",
+      "color": "#FA8C16",
+      "instanceCount": 124
+    },
+    {
+      "id": "CLS_RiskEvent",
+      "label": "风险事件",
+      "labelEn": "RiskEvent",
+      "description": "告警、违规、异动等需处置的风险实例",
+      "icon": "Warning",
+      "color": "#F5222D",
+      "instanceCount": 2156
+    },
+    {
+      "id": "CLS_Channel",
+      "label": "销售渠道",
+      "labelEn": "Channel",
+      "description": "营业厅、APP、社会渠道等触达路径",
+      "parentId": "CLS_Product",
+      "icon": "Shop",
+      "color": "#13C2C2",
+      "instanceCount": 48
+    },
+    {
+      "id": "CLS_DataCaliber",
+      "label": "数据口径",
+      "labelEn": "DataCaliber",
+      "description": "指标统计口径与版本定义",
+      "parentId": "CLS_Metric",
+      "icon": "ScaleToOriginal",
+      "color": "#2F54EB",
+      "instanceCount": 12
+    }
+  ],
+  "objectProperties": [
+    {
+      "id": "OP_impacts",
+      "label": "影响指标",
+      "domainClassId": "CLS_Product",
+      "rangeClassId": "CLS_Metric",
+      "cardinality": "1..n",
+      "ruleHint": "产品变更须同步影响分析"
+    },
+    {
+      "id": "OP_targets",
+      "label": "面向客群",
+      "domainClassId": "CLS_Product",
+      "rangeClassId": "CLS_UserSegment",
+      "cardinality": "0..n"
+    },
+    {
+      "id": "OP_governedBy",
+      "label": "受规则约束",
+      "domainClassId": "CLS_Product",
+      "rangeClassId": "CLS_BusinessRule",
+      "cardinality": "1..n",
+      "ruleHint": "含0元资费须命中 R-ZERO-001"
+    },
+    {
+      "id": "OP_measuredBy",
+      "label": "口径度量",
+      "domainClassId": "CLS_Metric",
+      "rangeClassId": "CLS_DataCaliber",
+      "cardinality": "1..1"
+    },
+    {
+      "id": "OP_triggers",
+      "label": "触发风险",
+      "domainClassId": "CLS_Product",
+      "rangeClassId": "CLS_RiskEvent",
+      "cardinality": "0..n"
+    },
+    {
+      "id": "OP_relatesAlert",
+      "label": "关联告警",
+      "domainClassId": "CLS_RiskEvent",
+      "rangeClassId": "CLS_Metric",
+      "cardinality": "1..1"
+    },
+    {
+      "id": "OP_soldVia",
+      "label": "经渠道销售",
+      "domainClassId": "CLS_Product",
+      "rangeClassId": "CLS_Channel",
+      "cardinality": "1..n"
+    },
+    {
+      "id": "OP_instanceOf",
+      "label": "实例类型",
+      "domainClassId": "CLS_RiskEvent",
+      "rangeClassId": "CLS_Product",
+      "cardinality": "0..1"
+    }
+  ],
+  "dataProperties": [
+    { "id": "DP_feeModel", "label": "资费模式", "domainClassId": "CLS_Product", "dataType": "string", "example": "128元/月" },
+    { "id": "DP_arpu", "label": "ARPU", "domainClassId": "CLS_Product", "dataType": "decimal", "example": "86.5" },
+    { "id": "DP_threshold", "label": "告警阈值", "domainClassId": "CLS_Metric", "dataType": "percent", "example": "-15%" },
+    { "id": "DP_ruleCode", "label": "规则编码", "domainClassId": "CLS_BusinessRule", "dataType": "string", "example": "R-ZERO-001" }
+  ]
+}
