@@ -25,6 +25,7 @@ export const STORAGE_KEYS = {
   todos: 'todos',
   config: 'config',
   disposedAlerts: 'disposed_alerts',
+  monitorDisposeRecords: 'monitor_dispose_records',
   auditTasks: 'audit_tasks',
   auditViolations: 'audit_violations',
   auditDisposeRecords: 'audit_dispose_records',

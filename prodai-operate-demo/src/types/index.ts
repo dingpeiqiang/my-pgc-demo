@@ -153,3 +153,19 @@ export interface DrillStackItem {
   code: string
   name: string
 }
+
+/** 运营盯盘处置留痕 */
+export type MonitorDisposeType = 'optimize' | 'limit' | 'follow' | 'false_alarm'
+
+export interface MonitorDisposeRecord {
+  id: string
+  alertId: string
+  productId: string
+  productName: string
+  metricName: string
+  cityName: string
+  disposeType: MonitorDisposeType
+  comment: string
+  operator: string
+  createdAt: string
+}
