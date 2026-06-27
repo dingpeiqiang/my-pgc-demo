@@ -54,6 +54,12 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/views/system-config/index.vue'),
         meta: { title: '规则与权限', menuKey: 'config' },
       },
+      {
+        path: 'user-manual',
+        name: 'UserManual',
+        component: () => import('@/views/user-manual/index.vue'),
+        meta: { title: '用户使用手册', menuKey: 'manual' },
+      },
     ],
   },
 ]

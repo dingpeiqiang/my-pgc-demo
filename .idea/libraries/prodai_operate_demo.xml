@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="prodai-operate-demo">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/prodai-operate-demo.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

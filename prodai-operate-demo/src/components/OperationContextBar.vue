@@ -14,6 +14,10 @@ const props = defineProps<{
   primaryAction?: { label: string; path: string; query?: Record<string, string> }
   /** 为 false 时不展示价值说明区（仅标题条） */
   showValue?: boolean
+  /** 与 PageHeader 同页使用时为 true：不重复展示模块标题与用法副标题 */
+  compact?: boolean
+  /** 为 false 时不展示「怎么用」步骤（由 el-steps / BusinessStepStrip 承担时设为 false） */
+  showSteps?: boolean
 }>()
 
 const route = useRoute()
@@ -27,6 +31,9 @@ const displayPain = computed(() => props.pain ?? moduleDef.value?.pain ?? '')
 const displayValue = computed(() => props.value ?? moduleDef.value?.value ?? '')
 const displaySteps = computed(() => props.steps ?? moduleDef.value?.steps ?? [])
 const showValueBlock = computed(() => props.showValue !== false && (displayPain.value || displayValue.value))
+const showStepsBlock = computed(
+  () => props.showSteps !== false && displaySteps.value.length > 0,
+)
 
 function go(path: string, query?: Record<string, string>) {
   router.push({ path, query })
@@ -34,10 +41,10 @@ function go(path: string, query?: Record<string, string>) {
 </script>
 
 <template>
-  <div class="ctx-bar card-panel">
+  <div class="ctx-bar card-panel" :class="{ 'ctx-bar--compact': compact }">
     <div class="left">
-      <h2 class="ctx-title">{{ displayTitle }}</h2>
-      <p v-if="displaySubtitle" class="ctx-sub">{{ displaySubtitle }}</p>
+      <h2 v-if="!compact" class="ctx-title">{{ displayTitle }}</h2>
+      <p v-if="!compact && displaySubtitle" class="ctx-sub">{{ displaySubtitle }}</p>
       <div v-if="showValueBlock" class="value-block">
         <p v-if="displayPain" class="pain">
           <span class="lbl">解决</span>{{ displayPain }}
@@ -47,7 +54,7 @@ function go(path: string, query?: Record<string, string>) {
         </p>
       </div>
     </div>
-    <div v-if="displaySteps.length" class="steps">
+    <div v-if="showStepsBlock" class="steps">
       <span class="steps-hd">怎么用</span>
       <span v-for="(s, i) in displaySteps" :key="i" class="step">
         <i class="num">{{ i + 1 }}</i>{{ s }}
@@ -169,5 +176,18 @@ function go(path: string, query?: Record<string, string>) {
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+}
+
+.ctx-bar--compact {
+  padding: 12px 20px !important;
+
+  .value-block {
+    margin-top: 0;
+  }
+
+  .steps {
+    flex: 1;
+    min-width: 240px;
+  }
 }
 </style>

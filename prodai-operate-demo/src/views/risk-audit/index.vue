@@ -10,6 +10,7 @@ import { ElMessage } from 'element-plus'
 import cities from '@/mock/org/cities.json'
 import inefficientTop from '@/mock/audit/inefficient-top.json'
 import PageHeader from '@/components/PageHeader.vue'
+import BusinessStepStrip from '@/components/BusinessStepStrip.vue'
 import { useAuditStore } from '@/stores/audit'
 import { useConfigStore } from '@/stores/config'
 import { useTodoStore } from '@/stores/todo'
@@ -371,8 +372,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="audit-page">
-    <PageHeader subtitle="专项扫描 · 违规清单 · AI 处置建议 · 全流程留痕（迎检可溯）">
+  <div class="business-page audit-page">
+    <PageHeader :show-hint="false">
       <el-button @click="router.push('/operation-monitor')">运营盯盘</el-button>
       <el-button type="primary" plain @click="router.push('/ontology?keyword=R-ZERO')">
         规则知识库
@@ -380,20 +381,12 @@ onMounted(() => {
       <el-button type="primary" @click="scanDrawer = true">发起专项稽核</el-button>
     </PageHeader>
 
-    <div class="step-strip card-panel">
-      <span class="step"><i>1</i>选任务 / 发起专项</span>
-      <span class="arrow">→</span>
-      <span class="step"><i>2</i>扫描命中清单</span>
-      <span class="arrow">→</span>
-      <span class="step"><i>3</i>AI 诊断与处置</span>
-      <span class="arrow">→</span>
-      <span class="step"><i>4</i>留痕闭环</span>
-      <el-button link type="primary" class="rule-link" @click="router.push('/system-config?tab=riskRule')">
-        风控规则配置
-      </el-button>
-    </div>
+    <BusinessStepStrip
+      :steps="['选任务 / 发起专项', '扫描命中清单', 'AI 诊断与处置', '留痕闭环']"
+      :rule-link="{ label: '风控规则配置', path: '/system-config?tab=riskRule' }"
+    />
 
-    <div class="layout">
+    <div class="work-layout">
       <aside class="task-aside card-panel">
         <div class="aside-head">
           <span class="sub-title">稽核任务</span>
@@ -452,22 +445,26 @@ onMounted(() => {
       </aside>
 
       <main class="work-main">
-        <div class="kpi-row card-panel">
-          <div class="kpi">
-            <span class="label">合规通过率</span>
-            <span class="val ok">{{ kpi.passRate }}%</span>
+        <div class="kpi-row">
+          <div class="kpi card-panel">
+            <div class="kpi-label">合规通过率</div>
+            <div class="kpi-value" style="color: #52c41a">{{ kpi.passRate }}%</div>
+            <div class="kpi-hint">当前任务扫描结果</div>
           </div>
-          <div class="kpi">
-            <span class="label">命中违规</span>
-            <span class="val">{{ kpi.violationCount }}</span>
+          <div class="kpi card-panel">
+            <div class="kpi-label">命中违规</div>
+            <div class="kpi-value">{{ kpi.violationCount }}</div>
+            <div class="kpi-hint">条</div>
           </div>
-          <div class="kpi">
-            <span class="label">扫描产品数</span>
-            <span class="val">{{ kpi.scannedProducts }}</span>
+          <div class="kpi card-panel">
+            <div class="kpi-label">扫描产品数</div>
+            <div class="kpi-value">{{ kpi.scannedProducts }}</div>
+            <div class="kpi-hint">个</div>
           </div>
-          <div class="kpi">
-            <span class="label">待处置</span>
-            <span class="val warn">{{ kpi.pendingDispose }}</span>
+          <div class="kpi card-panel">
+            <div class="kpi-label">待处置</div>
+            <div class="kpi-value" style="color: #fa8c16">{{ kpi.pendingDispose }}</div>
+            <div class="kpi-hint">需跟进闭环</div>
           </div>
         </div>
 
@@ -591,10 +588,12 @@ onMounted(() => {
         </p>
         <p v-else class="sel-hint muted">在左侧清单选择违规或低效产品</p>
 
-        <el-button type="primary" size="small" :loading="aiLoading" @click="runAiDiagnosis">
-          AI 处置建议
-        </el-button>
-        <el-button size="small" @click="addTodoFromSelection">加入待办</el-button>
+        <div class="btn-row">
+          <el-button type="primary" size="small" :loading="aiLoading" @click="runAiDiagnosis">
+            AI 处置建议
+          </el-button>
+          <el-button size="small" @click="addTodoFromSelection">加入待办</el-button>
+        </div>
 
         <div class="ai-box">{{ aiText || '选择记录后点击「AI 处置建议」' }}</div>
 
@@ -646,71 +645,6 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
-.step-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  margin-bottom: 16px;
-  font-size: 13px;
-  color: #595959;
-
-  .step i {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    margin-right: 6px;
-    border-radius: 50%;
-    background: #e6f4ff;
-    color: #0066cc;
-    font-style: normal;
-    font-size: 12px;
-  }
-
-  .arrow {
-    color: #bfbfbf;
-  }
-
-  .rule-link {
-    margin-left: auto;
-  }
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: 280px 1fr 320px;
-  gap: 16px;
-  align-items: start;
-}
-
-.sub-title {
-  font-weight: 600;
-  margin-bottom: 8px;
-  font-size: 14px;
-
-  &.sm {
-    font-size: 13px;
-    margin-top: 8px;
-  }
-}
-
-.aside-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.mt {
-  margin-top: 12px;
-}
-
-.full {
-  width: 100%;
-}
-
 .rules-compact ul {
   margin: 8px 0 0;
   padding: 0;
@@ -720,88 +654,21 @@ onMounted(() => {
   color: #595959;
 }
 
-.kpi-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 32px 48px;
-  margin-bottom: 16px;
-}
-
-.kpi .label {
-  display: block;
-  font-size: 12px;
-  color: #8c8c8c;
-}
-
-.kpi .val {
-  font-size: 22px;
-  font-weight: 600;
-
-  &.ok {
-    color: #52c41a;
-  }
-
-  &.warn,
-  .warn {
-    color: #fa8c16;
-  }
-}
-
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.mid-grid {
-  display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 16px;
-}
-
 .bad {
   color: #f5222d;
   font-weight: 600;
 }
 
-.sel-hint {
-  margin: 0 0 10px;
-  font-size: 13px;
-
-  &.muted {
-    color: #8c8c8c;
-  }
+.warn {
+  color: #fa8c16;
 }
 
-.ai-box {
-  margin: 10px 0 14px;
-  padding: 12px;
+.business-page .ai-box {
   min-height: 140px;
-  font-size: 12px;
-  line-height: 1.65;
-  white-space: pre-wrap;
-  background: #fafafa;
   border: 1px solid #f0f0f0;
-  border-radius: 8px;
-}
-
-.dispose-form {
-  margin-top: 4px;
 }
 
 :deep(.is-active-task) {
   background: #e6f4ff !important;
-}
-
-@media (max-width: 1280px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-
-  .mid-grid {
-    grid-template-columns: 1fr;
-  }
 }
 </style>

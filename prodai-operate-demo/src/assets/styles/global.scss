@@ -1,4 +1,5 @@
 @use './variables.scss' as *;
+@use './business-page.scss';
 
 :root {
   --color-primary: #{$color-primary};

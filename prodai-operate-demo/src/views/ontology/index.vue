@@ -3,15 +3,24 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import OntologyGraph from '@/components/OntologyGraph.vue'
-import OntologyDetailPanel from '@/components/OntologyDetailPanel.vue'
+import KnowledgeRelationBoard from '@/components/KnowledgeRelationBoard.vue'
+import DomainKnowledgeDetailPanel from '@/components/DomainKnowledgeDetailPanel.vue'
 import type { GraphEdgePayload, OntologyViewMode } from '@/types/ontology'
 import {
   getClasses,
-  getOntologyStats,
   getPropertyById,
   resolveGraph,
   searchIndividuals,
 } from '@/services/ontologyGraphService'
+import {
+  getBizCategoryOptions,
+  getFeaturedKnowledge,
+  getKnowledgeTips,
+  getProductionCoverage,
+  searchKnowledge,
+  type KnowledgeBizCategory,
+  type KnowledgeSearchHit,
+} from '@/services/domainKnowledgeService'
 import { useOntologyStore } from '@/stores/ontology'
 import { formatDateTime } from '@/utils/format'
 import { getStorage, setStorage, STORAGE_KEYS } from '@/utils/storage'
@@ -23,14 +32,28 @@ const ontologyStore = useOntologyStore()
 const viewMode = ref<OntologyViewMode>('instance')
 const keyword = ref('')
 const classFilter = ref('all')
+const bizCategory = ref<KnowledgeBizCategory>('all')
 const focusId = ref<string | undefined>()
+const selectedHit = ref<KnowledgeSearchHit | null>(null)
 const selectedLayer = ref<'class' | 'individual' | null>(null)
 const graphRef = ref<InstanceType<typeof OntologyGraph> | null>(null)
 const relationDrawer = ref(false)
 const relationDetail = ref<{ title: string; body: string } | null>(null)
+const showExpertMode = ref(false)
+/** 默认关系列表，避免网络图难读 */
+const vizMode = ref<'board' | 'graph'>('board')
 
-const stats = getOntologyStats()
-const classOptions = computed(() => [{ id: 'all', label: '全部类' }, ...getClasses().map((c) => ({ id: c.id, label: c.label }))])
+const coverage = getProductionCoverage()
+const categoryOptions = getBizCategoryOptions()
+const featured = getFeaturedKnowledge()
+const tips = getKnowledgeTips()
+
+const classOptions = computed(() => [
+  { id: 'all', label: '全部类型' },
+  ...getClasses().map((c) => ({ id: c.id, label: c.label })),
+])
+
+const searchResults = computed(() => searchKnowledge(keyword.value, bizCategory.value))
 
 const graphData = computed(() =>
   resolveGraph(viewMode.value, {
@@ -40,11 +63,19 @@ const graphData = computed(() =>
   }),
 )
 
+const boardCenterId = computed(() => {
+  if (selectedLayer.value === 'individual' && focusId.value) return focusId.value
+  if (selectedHit.value?.id) return selectedHit.value.id
+  return null
+})
+
 function persistUi() {
   setStorage(STORAGE_KEYS.filters('ontology'), {
     viewMode: viewMode.value,
     classFilter: classFilter.value,
     keyword: keyword.value,
+    bizCategory: bizCategory.value,
+    vizMode: vizMode.value,
   })
 }
 
@@ -54,25 +85,62 @@ function loadUi() {
   if (f.viewMode === 'schema' || f.viewMode === 'instance') viewMode.value = f.viewMode
   if (f.classFilter) classFilter.value = f.classFilter
   if (f.keyword) keyword.value = f.keyword
+  if (f.bizCategory) bizCategory.value = f.bizCategory as KnowledgeBizCategory
+  if (f.vizMode === 'graph' || f.vizMode === 'board') vizMode.value = f.vizMode
+  showExpertMode.value = viewMode.value === 'schema'
+}
+
+function selectHit(hit: KnowledgeSearchHit) {
+  selectedHit.value = hit
+  focusId.value = hit.id
+  selectedLayer.value = 'individual'
+  ontologyStore.selectNode(hit.id)
+  viewMode.value = 'instance'
+  showExpertMode.value = false
+  graphRef.value?.focusNode(hit.id)
+  ontologyStore.appendLog({
+    module: '领域知识库',
+    action: `查看知识 ${hit.label}`,
+    entityId: hit.id,
+  })
 }
 
 function onNodeClick(id: string, layer: 'class' | 'individual') {
   ontologyStore.selectNode(id)
   selectedLayer.value = layer
   focusId.value = id
+  if (layer === 'individual') {
+    const hits = searchKnowledge(id, 'all')
+    selectedHit.value = hits.find((h) => h.id === id) ?? {
+      id,
+      label: getIndividualLabel(id),
+      classId: '',
+      classLabel: '',
+      bizCategory: 'product',
+      status: 'active',
+      updatedAt: '',
+    }
+  } else {
+    selectedHit.value = null
+  }
   ontologyStore.appendLog({
-    module: '知识图谱',
-    action: layer === 'class' ? `查看本体类 ${id}` : `查看实例 ${id}`,
+    module: '领域知识库',
+    action: layer === 'class' ? `查看概念类 ${id}` : `查看实例 ${id}`,
     entityId: id,
   })
+}
+
+function getIndividualLabel(id: string) {
+  const ind = searchIndividuals(id)
+  return ind?.label ?? id
 }
 
 function onEdgeClick(edge: GraphEdgePayload) {
   const prop = edge.propertyId ? getPropertyById(edge.propertyId) : null
   relationDetail.value = {
-    title: edge.layer === 'schema' ? '对象属性（TBox）' : '实例关系（ABox）',
+    title: edge.layer === 'schema' ? '概念关系（治理）' : '业务关联',
     body: prop
-      ? `关系：${prop.label}\n定义域：${prop.domainClassId}\n值域：${prop.rangeClassId}\n基数：${prop.cardinality ?? '未限制'}\n${prop.ruleHint ? `规则提示：${prop.ruleHint}` : ''}`
+      ? `关系：${prop.label}\n说明：${prop.ruleHint ?? '支撑跨模块推理与办单推荐'}\n定义域→值域：${prop.domainClassId} → ${prop.rangeClassId}`
       : `关系：${edge.label}`,
   }
   relationDrawer.value = true
@@ -80,13 +148,14 @@ function onEdgeClick(edge: GraphEdgePayload) {
 
 function onCanvasClick() {
   selectedLayer.value = null
+  selectedHit.value = null
   ontologyStore.selectNode(null)
 }
 
 function locate() {
   const q = keyword.value.trim()
   if (!q) {
-    ElMessage.warning('请输入实例 ID 或名称')
+    ElMessage.warning('请输入产品/指标/规则/告警 ID 或名称')
     return
   }
   if (viewMode.value === 'schema') {
@@ -94,44 +163,63 @@ function locate() {
       (c) => c.id.toLowerCase().includes(q.toLowerCase()) || c.label.includes(q),
     )
     if (!cls) {
-      ElMessage.warning('未匹配到本体类')
+      ElMessage.warning('未匹配到概念类型')
       return
     }
     focusId.value = cls.id
     selectedLayer.value = 'class'
+    selectedHit.value = null
     ontologyStore.selectNode(cls.id)
   } else {
-    const hit = searchIndividuals(q)
-    if (!hit) {
-      ElMessage.warning('未匹配到知识实例')
+    const results = searchKnowledge(q, bizCategory.value)
+    if (!results.length) {
+      ElMessage.warning('未匹配到生产知识条目')
       return
     }
-    focusId.value = hit.id
-    selectedLayer.value = 'individual'
-    ontologyStore.selectNode(hit.id)
+    selectHit(results[0])
   }
   graphRef.value?.focusNode(focusId.value!)
-  ontologyStore.appendLog({ module: '知识图谱', action: `检索定位 ${focusId.value}`, entityId: focusId.value })
 }
 
-function switchMode(mode: OntologyViewMode) {
+function switchMode(mode: OntologyViewMode, clearSelection = true) {
   viewMode.value = mode
-  focusId.value = undefined
-  selectedLayer.value = null
-  ontologyStore.selectNode(null)
+  if (clearSelection) {
+    focusId.value = undefined
+    selectedLayer.value = null
+    selectedHit.value = null
+    ontologyStore.selectNode(null)
+  }
   persistUi()
 }
 
-watch([classFilter, keyword], persistUi)
+function onFocusPeer(peerId: string) {
+  const hits = searchKnowledge(peerId, 'all')
+  const hit = hits.find((h) => h.id === peerId)
+  if (hit) selectHit(hit)
+  else {
+    focusId.value = peerId
+    selectedLayer.value = 'individual'
+    ontologyStore.selectNode(peerId)
+    graphRef.value?.focusNode(peerId)
+  }
+}
+
+watch([classFilter, keyword, bizCategory], persistUi)
 
 onMounted(() => {
   loadUi()
   if (route.query.keyword) keyword.value = String(route.query.keyword)
   if (route.query.entityId) {
     viewMode.value = 'instance'
-    focusId.value = String(route.query.entityId)
-    selectedLayer.value = 'individual'
-    ontologyStore.selectNode(focusId.value)
+    const id = String(route.query.entityId)
+    const hits = searchKnowledge(id, 'all')
+    const hit = hits.find((h) => h.id === id)
+    if (hit) selectHit(hit)
+    else {
+      focusId.value = id
+      selectedLayer.value = 'individual'
+      ontologyStore.selectNode(id)
+    }
   } else if (route.query.keyword) {
     locate()
   }
@@ -140,66 +228,119 @@ onMounted(() => {
 
 <template>
   <div class="ontology-page">
-    <PageHeader />
-    <div class="page-head card-panel">
-      <div class="stat-cards">
-        <div class="stat">
-          <span class="num">{{ stats.classCount }}</span>
-          <span class="lbl">本体类</span>
-        </div>
-        <div class="stat">
-          <span class="num">{{ stats.propertyCount }}</span>
-          <span class="lbl">属性/关系</span>
-        </div>
-        <div class="stat">
-          <span class="num">{{ stats.individualCount }}</span>
-          <span class="lbl">实例个体</span>
-        </div>
-        <div class="stat">
-          <span class="num">{{ stats.assertionCount }}</span>
-          <span class="lbl">实例断言</span>
+    <PageHeader subtitle="统一检索产品·指标·规则·风险关联，支撑盯盘归因、稽核与 AI 问答上下文" />
+
+    <div class="card-panel coverage-bar">
+      <div class="coverage-item">
+        <span class="num">{{ coverage.activeCount }}</span>
+        <span class="lbl">生产在用条目</span>
+      </div>
+      <div class="coverage-item">
+        <span class="num">{{ coverage.sourceSystemCount }}</span>
+        <span class="lbl">对接来源系统</span>
+      </div>
+      <div class="coverage-item">
+        <span class="num">{{ coverage.assertionCount }}</span>
+        <span class="lbl">已沉淀业务关联</span>
+      </div>
+      <div class="coverage-item">
+        <span class="num">{{ coverage.categoryCount }}</span>
+        <span class="lbl">知识分类</span>
+      </div>
+      <div class="tips">
+        <span class="tips-label">今日知识提示</span>
+        <el-carousel height="32px" direction="vertical" :autoplay="true" indicator-position="none">
+          <el-carousel-item v-for="(t, i) in tips" :key="i">
+            <span class="tip-text">{{ t }}</span>
+          </el-carousel-item>
+        </el-carousel>
+      </div>
+    </div>
+
+    <div class="card-panel search-panel">
+      <div class="search-row">
+        <el-select v-model="bizCategory" style="width: 128px" placeholder="业务分类">
+          <el-option v-for="c in categoryOptions" :key="c.id" :label="c.label" :value="c.id" />
+        </el-select>
+        <el-input
+          v-model="keyword"
+          placeholder="产品编码 / 指标名 / 规则编码 / 告警 ID"
+          clearable
+          class="search-input"
+          @keyup.enter="locate"
+        />
+        <el-button type="primary" @click="locate">检索</el-button>
+        <el-button @click="keyword = ''; bizCategory = 'all'">清空</el-button>
+      </div>
+      <div v-if="keyword.trim()" class="result-strip">
+        <span class="strip-label">匹配 {{ searchResults.length }} 条</span>
+        <el-scrollbar>
+          <div class="result-chips">
+            <el-tag
+              v-for="h in searchResults"
+              :key="h.id"
+              class="chip"
+              :effect="selectedHit?.id === h.id ? 'dark' : 'plain'"
+              @click="selectHit(h)"
+            >
+              {{ h.label }} · {{ h.id }}
+            </el-tag>
+          </div>
+        </el-scrollbar>
+      </div>
+      <div v-else class="featured">
+        <span class="strip-label">常用生产条目</span>
+        <div class="result-chips">
+          <el-tag
+            v-for="h in featured"
+            :key="h.id"
+            class="chip"
+            type="info"
+            effect="plain"
+            @click="selectHit(h)"
+          >
+            {{ h.label }}
+          </el-tag>
         </div>
       </div>
     </div>
 
-    <div class="card-panel toolbar">
-      <el-segmented
-        v-model="viewMode"
-        :options="[
-          { label: '概念模型（专家）', value: 'schema' },
-          { label: '业务实例图谱', value: 'instance' },
-        ]"
-        @change="(v: OntologyViewMode) => switchMode(v)"
-      />
-      <el-select v-model="classFilter" style="width: 160px" placeholder="按类筛选">
-        <el-option v-for="c in classOptions" :key="c.id" :label="c.label" :value="c.id" />
-      </el-select>
-      <el-input
-        v-model="keyword"
-        :placeholder="viewMode === 'schema' ? '搜索类名 / 类 ID' : '搜索实例 ID / 名称'"
-        clearable
-        style="width: 260px"
-        @keyup.enter="locate"
-      />
-      <el-button type="primary" @click="locate">定位</el-button>
-      <el-button @click="graphRef?.fitView()">重置视图</el-button>
-    </div>
+    <div class="main-layout">
+      <section class="viz-panel card-panel">
+        <div class="viz-toolbar">
+          <el-segmented
+            v-model="vizMode"
+            :options="[
+              { label: '关系视图（推荐）', value: 'board' },
+              { label: '网络图', value: 'graph' },
+            ]"
+            @change="(v: 'board' | 'graph') => {
+              if (v === 'graph') { showExpertMode = false; viewMode = 'instance' }
+              persistUi()
+            }"
+          />
+          <el-select v-model="classFilter" style="width: 148px" placeholder="知识类型">
+            <el-option v-for="c in classOptions" :key="c.id" :label="c.label" :value="c.id" />
+          </el-select>
+          <template v-if="vizMode === 'graph'">
+            <el-switch
+              v-model="showExpertMode"
+              inline-prompt
+              active-text="概念模型"
+              inactive-text="生产实例"
+              @change="(v: boolean) => { viewMode = v ? 'schema' : 'instance'; persistUi() }"
+            />
+            <el-button size="small" @click="graphRef?.fitView()">居中</el-button>
+          </template>
+        </div>
 
-    <div class="layout">
-      <aside class="card-panel side-tree">
-        <div class="sub-title">领域类目录</div>
-        <el-tree
-          :data="getClasses().map((c) => ({ id: c.id, label: `${c.label}（${c.instanceCount}）` }))"
-          :props="{ label: 'label' }"
-          node-key="id"
-          highlight-current
-          default-expand-all
-          @node-click="(data: { id: string }) => { classFilter = data.id; if (viewMode === 'schema') { focusId = data.id; selectedLayer = 'class' } }"
+        <KnowledgeRelationBoard
+          v-if="vizMode === 'board'"
+          :center-id="boardCenterId"
+          @select-peer="onFocusPeer"
         />
-      </aside>
-
-      <section class="graph-section">
         <OntologyGraph
+          v-else
           ref="graphRef"
           :nodes="graphData.nodes"
           :edges="graphData.edges"
@@ -208,38 +349,26 @@ onMounted(() => {
           @node-click="onNodeClick"
           @edge-click="onEdgeClick"
           @canvas-click="onCanvasClick"
-        >
-          <template #legend>
-            <div class="legend card-panel">
-              <template v-if="viewMode === 'schema'">
-                <span class="leg-item"><i class="box class" /> 本体类（虚线框）</span>
-                <span class="leg-item"><i class="line schema" /> 对象属性</span>
-                <span class="leg-item"><i class="line sub" /> 子类关系</span>
-              </template>
-              <template v-else>
-                <span class="leg-item"><i class="dot" /> 知识实例</span>
-                <span class="leg-item"><i class="line inst" /> 实例断言</span>
-                <span class="leg-item dashed"><i class="line dash" /> 风险触发</span>
-              </template>
-            </div>
-          </template>
-        </OntologyGraph>
+        />
       </section>
 
-      <aside class="card-panel detail">
-        <OntologyDetailPanel
+      <aside class="detail card-panel">
+        <div class="sub-title">详情与办单</div>
+        <DomainKnowledgeDetailPanel
+          :selected-hit="selectedHit"
           :view-mode="viewMode"
-          :selected-id="ontologyStore.selectedNodeId"
           :selected-layer="selectedLayer"
+          :ontology-node-id="ontologyStore.selectedNodeId"
+          @focus-peer="onFocusPeer"
         />
       </aside>
     </div>
 
     <div class="card-panel logs-bar">
-      <div class="sub-title">本体服务调用日志</div>
+      <div class="sub-title">知识服务轨迹（各业务模块可回写）</div>
       <el-timeline>
         <el-timeline-item
-          v-for="log in ontologyStore.logs.slice(0, 8)"
+          v-for="log in ontologyStore.logs.slice(0, 6)"
           :key="log.id"
           :timestamp="formatDateTime(log.time)"
           placement="top"
@@ -257,41 +386,22 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
-.page-head {
+.coverage-bar {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 24px;
-  margin-bottom: 16px;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 16px;
+  padding: 14px 20px;
 }
 
-.subtitle {
-  margin: 4px 0 0;
-  font-size: 13px;
-  color: #595959;
-
-  strong {
-    color: #0066cc;
-  }
-}
-
-.stat-cards {
-  display: flex;
-  gap: 12px;
-}
-
-.stat {
-  background: linear-gradient(135deg, #fff 0%, #f0f5ff 100%);
-  border: 1px solid #d6e4ff;
-  border-radius: 10px;
-  padding: 10px 18px;
+.coverage-item {
   text-align: center;
   min-width: 88px;
 
   .num {
     display: block;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
     color: #0066cc;
   }
@@ -302,30 +412,97 @@ onMounted(() => {
   }
 }
 
-.toolbar {
+.tips {
+  flex: 1;
+  min-width: 200px;
+  margin-left: auto;
+
+  .tips-label {
+    font-size: 11px;
+    color: #8c8c8c;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .tip-text {
+    font-size: 12px;
+    color: #595959;
+    line-height: 32px;
+  }
+}
+
+.search-panel {
+  margin-bottom: 16px;
+}
+
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 240px;
+  max-width: 480px;
+}
+
+.result-strip,
+.featured {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.strip-label {
+  font-size: 12px;
+  color: #8c8c8c;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.result-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  cursor: pointer;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: stretch;
+}
+
+.viz-panel {
+  padding: 0 !important;
+  overflow: hidden;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+}
+
+.viz-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fff;
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: 200px 1fr 300px;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.side-tree,
 .detail {
-  min-height: 520px;
-  max-height: 560px;
+  min-height: 560px;
+  max-height: 640px;
   overflow: auto;
-}
-
-.graph-section {
-  min-width: 0;
+  padding: 16px !important;
 }
 
 .sub-title {
@@ -334,59 +511,14 @@ onMounted(() => {
   font-size: 14px;
 }
 
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 8px 12px !important;
-  font-size: 12px;
-  color: #595959;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-}
-
-.leg-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-
-  i.box.class {
-    width: 28px;
-    height: 14px;
-    border: 2px dashed #0066cc;
-    border-radius: 3px;
-    background: #fff;
-  }
-
-  i.dot {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    border: 2px solid #0066cc;
-    background: #fff;
-  }
-
-  i.line {
-    width: 24px;
-    height: 0;
-    border-top: 2px solid #1677ff;
-
-    &.schema {
-      border-color: #91caff;
-    }
-
-    &.sub {
-      border-color: #b37feb;
-      border-style: dashed;
-    }
-
-    &.dash {
-      border-style: dashed;
-    }
-  }
+:deep(.graph-shell) {
+  border: none;
+  border-radius: 0;
+  min-height: 500px;
 }
 
 .logs-bar {
-  max-height: 200px;
+  max-height: 180px;
   overflow: auto;
 }
 
@@ -404,7 +536,7 @@ onMounted(() => {
 }
 
 @media (max-width: 1280px) {
-  .layout {
+  .main-layout {
     grid-template-columns: 1fr;
   }
 }

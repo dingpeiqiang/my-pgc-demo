@@ -54,10 +54,7 @@ export const NAV_GROUPS: NavGroup[] = [
     id: 'support',
     title: '能力与配置',
     subtitle: '知识支撑（管理员项见总览/各模块内链）',
-    items: [
-      itemFromKey('ontology'),
-      itemFromKey('config', true),
-    ],
+    items: [itemFromKey('ontology'), itemFromKey('manual'), itemFromKey('config', true)],
   },
 ]
 

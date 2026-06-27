@@ -120,6 +120,12 @@ export function buildInstanceGraph(options?: {
     inds.forEach((i) => idSet.add(i.id))
   }
 
+  if (inds.length > 14 && !options?.centerId) {
+    inds = inds.slice(0, 14)
+    idSet.clear()
+    inds.forEach((i) => idSet.add(i.id))
+  }
+
   const nodes: GraphNodePayload[] = inds.map((i) => {
     const cls = classMap.get(i.classId)
     return {

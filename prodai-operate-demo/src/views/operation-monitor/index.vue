@@ -18,6 +18,7 @@ import drillSegment from '@/mock/monitor/drill/A001/segment.json'
 import type { AlertItem, DrillLevel, DrillStackItem, MonitorDisposeType } from '@/types'
 import AlertLevelTag from '@/components/AlertLevelTag.vue'
 import PageHeader from '@/components/PageHeader.vue'
+import BusinessStepStrip from '@/components/BusinessStepStrip.vue'
 import { useAlertStore } from '@/stores/alert'
 import { useConfigStore } from '@/stores/config'
 import { useTodoStore } from '@/stores/todo'
@@ -324,26 +325,18 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="monitor-page">
-    <PageHeader subtitle="日常盯盘 · 异动下钻 · AI 归因 · 待办与处置留痕闭环">
+  <div class="business-page monitor-page">
+    <PageHeader :show-hint="false">
       <el-button @click="router.push('/dashboard')">运营总览</el-button>
       <el-button type="primary" plain @click="router.push('/risk-audit')">合规稽核</el-button>
     </PageHeader>
 
-    <div class="step-strip card-panel">
-      <span class="step"><i>1</i>看指标与告警</span>
-      <span class="arrow">→</span>
-      <span class="step"><i>2</i>选中异动下钻</span>
-      <span class="arrow">→</span>
-      <span class="step"><i>3</i>AI 归因 / 待办</span>
-      <span class="arrow">→</span>
-      <span class="step"><i>4</i>处置闭环留痕</span>
-      <el-button link type="primary" class="rule-link" @click="router.push('/system-config?tab=threshold')">
-        告警阈值配置
-      </el-button>
-    </div>
+    <BusinessStepStrip
+      :steps="['看指标与告警', '选中异动下钻', 'AI 归因 / 待办', '处置闭环留痕']"
+      :rule-link="{ label: '告警阈值配置', path: '/system-config?tab=threshold' }"
+    />
 
-    <div class="layout">
+    <div class="work-layout">
       <aside class="watch-aside card-panel">
         <div class="aside-head">
           <span class="sub-title">盯盘视角</span>
@@ -582,82 +575,6 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
-.step-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  margin-bottom: 16px;
-  font-size: 13px;
-  color: #595959;
-
-  .step i {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    margin-right: 6px;
-    border-radius: 50%;
-    background: #fff7e6;
-    color: #d46b08;
-    font-style: normal;
-    font-size: 12px;
-  }
-
-  .arrow {
-    color: #bfbfbf;
-  }
-
-  .rule-link {
-    margin-left: auto;
-  }
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: 260px 1fr 300px;
-  gap: 16px;
-  align-items: start;
-}
-
-.sub-title {
-  font-weight: 600;
-  margin-bottom: 8px;
-  font-size: 14px;
-
-  &.sm {
-    font-size: 13px;
-    margin-top: 4px;
-  }
-}
-
-.aside-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.filter-block {
-  margin-bottom: 10px;
-
-  .filter-lbl {
-    display: block;
-    font-size: 12px;
-    color: #8c8c8c;
-    margin-bottom: 4px;
-  }
-}
-
-.full {
-  width: 100%;
-}
-
-.mt {
-  margin-top: 10px;
-}
-
 .kpi-compact {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -697,40 +614,6 @@ onMounted(() => {
   color: #595959;
 }
 
-.muted {
-  color: #8c8c8c;
-  font-size: 12px;
-}
-
-.sm-hint {
-  margin-top: 8px;
-  line-height: 1.5;
-}
-
-.chart-panel {
-  margin-bottom: 16px;
-}
-
-.toolbar {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-
-  .toolbar-hint {
-    margin-left: auto;
-    font-size: 12px;
-    color: #8c8c8c;
-  }
-}
-
-.mid-grid {
-  display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 16px;
-}
-
 .drill-crumb {
   margin-bottom: 4px;
 }
@@ -745,34 +628,9 @@ onMounted(() => {
   margin: 8px 0;
 }
 
-.sel-hint {
-  font-size: 13px;
-  line-height: 1.5;
-  margin: 0 0 12px;
-}
-
-.btn-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.ai-box {
-  margin: 12px 0;
-  padding: 10px;
-  background: #fafafa;
-  border-radius: 6px;
-  white-space: pre-wrap;
-  font-size: 12px;
-  line-height: 1.55;
-  min-height: 100px;
+.business-page .ai-box {
   max-height: 200px;
   overflow-y: auto;
-}
-
-.dispose-form {
-  margin-top: 8px;
 }
 
 :deep(.el-table .is-selected) {

@@ -1,8 +1,14 @@
 <script setup lang="ts">
 import { ElMessage } from 'element-plus'
+import { useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 
+const router = useRouter()
 const user = useUserStore()
+
+function openManual() {
+  router.push('/user-manual')
+}
 
 function onLogout() {
   ElMessage.success(user.logout())
@@ -20,6 +26,10 @@ function onLogout() {
       <h1 class="sys-name">产商品运营智能工作台</h1>
     </div>
     <div class="actions">
+      <el-button link type="primary" @click="openManual">
+        <el-icon><Reading /></el-icon>
+        使用手册
+      </el-button>
       <el-badge :value="user.unreadMessages" :max="99" class="bell">
         <el-button circle><el-icon><Bell /></el-icon></el-button>
       </el-badge>

@@ -1,0 +1,218 @@
+/** 业务办理模块（市场研判 / 新品立项 / 运营盯盘 / 合规稽核）共用排版 */
+.business-page {
+  .step-panel {
+    margin-bottom: 16px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .grid-report {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 16px;
+  }
+
+  .sub-title {
+    font-weight: 600;
+    margin-bottom: 12px;
+    font-size: 14px;
+
+    &.sm {
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .tip {
+      font-weight: 400;
+      font-size: 12px;
+      color: #8c8c8c;
+    }
+  }
+
+  .muted {
+    color: #8c8c8c;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .full-btn,
+  .full {
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .link-mt {
+    margin-top: 4px;
+  }
+
+  .sync-meta {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: #595959;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .kpi {
+    text-align: center;
+    padding: 14px 10px !important;
+
+    .kpi-label,
+    .label {
+      display: block;
+      font-size: 12px;
+      color: #8c8c8c;
+    }
+
+    .kpi-value,
+    .val {
+      font-size: 22px;
+      font-weight: 600;
+      color: #0066cc;
+      margin: 6px 0;
+    }
+
+    .kpi-hint {
+      font-size: 12px;
+      color: #595959;
+    }
+
+    .val.ok {
+      color: #52c41a;
+    }
+
+    .val.warn {
+      color: #fa8c16;
+    }
+  }
+
+  .kpi-value--sm {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.4;
+  }
+
+  .step-actions {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .carry-panel {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .history {
+    margin-top: 8px;
+  }
+
+  .work-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr 300px;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .aside-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .filter-block {
+    margin-bottom: 10px;
+
+    .filter-lbl {
+      display: block;
+      font-size: 12px;
+      color: #8c8c8c;
+      margin-bottom: 4px;
+    }
+  }
+
+  .mt {
+    margin-top: 10px;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+
+    .toolbar-hint {
+      margin-left: auto;
+      font-size: 12px;
+      color: #8c8c8c;
+    }
+  }
+
+  .mid-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 16px;
+  }
+
+  .chart-panel {
+    margin-bottom: 16px;
+  }
+
+  .sel-hint {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .ai-box {
+    margin: 12px 0;
+    padding: 12px;
+    min-height: 100px;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    background: #fafafa;
+    border-radius: 6px;
+    color: #434343;
+  }
+
+  .dispose-form {
+    margin-top: 8px;
+  }
+
+  .sm-hint {
+    margin-top: 8px;
+    line-height: 1.5;
+    font-size: 12px;
+    color: #8c8c8c;
+  }
+
+  @media (max-width: 1200px) {
+    .grid-2,
+    .grid-report,
+    .kpi-row,
+    .work-layout,
+    .mid-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -13,7 +13,7 @@ import { useSimulatedLoading } from '@/composables/useSimulatedLoading'
 import SimulatedProgressDialog from '@/components/SimulatedProgressDialog.vue'
 import { getStorage, setStorage, STORAGE_KEYS } from '@/utils/storage'
 import PageHeader from '@/components/PageHeader.vue'
-import OperationContextBar from '@/components/OperationContextBar.vue'
+import BusinessFlowNav from '@/components/BusinessFlowNav.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -344,21 +344,17 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="init-page">
-    <PageHeader>
+  <div class="business-page init-page">
+    <PageHeader :show-hint="false">
       <el-button @click="goMarket">先做市场研判</el-button>
       <el-button type="primary" :disabled="!reportText" @click="openApprove">提交审批</el-button>
     </PageHeader>
 
-    <OperationContextBar :show-value="true" />
-
-    <el-steps :active="step - 1" align-center class="flow-steps" finish-status="success">
-      <el-step title="填写立项要素" @click="goStep(1)" />
-      <el-step title="同步可行性" @click="goStep(2)" />
-      <el-step title="风控预校验" @click="goStep(3)" />
-      <el-step title="可研报告" @click="goStep(4)" />
-      <el-step title="提交审批" @click="goStep(5)" />
-    </el-steps>
+    <BusinessFlowNav
+      :active="step"
+      :steps="['填写立项要素', '同步可行性', '风控预校验', '可研报告', '提交审批']"
+      @select="goStep"
+    />
 
     <!-- Step 1 -->
     <div v-show="step === 1" class="step-panel">

@@ -19,7 +19,7 @@ import { useOntologyStore } from '@/stores/ontology'
 import { useSimulatedLoading } from '@/composables/useSimulatedLoading'
 import SimulatedProgressDialog from '@/components/SimulatedProgressDialog.vue'
 import PageHeader from '@/components/PageHeader.vue'
-import OperationContextBar from '@/components/OperationContextBar.vue'
+import BusinessFlowNav from '@/components/BusinessFlowNav.vue'
 import { getStorage, setStorage, STORAGE_KEYS } from '@/utils/storage'
 
 use([CanvasRenderer, BarChart, PieChart, HeatmapChart, GridComponent, TooltipComponent, VisualMapComponent])
@@ -309,20 +309,16 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="market-page">
-    <PageHeader>
+  <div class="business-page market-page">
+    <PageHeader :show-hint="false">
       <el-button type="primary" :disabled="!reportHtml" @click="openCarryInitiation">用于新品立项</el-button>
     </PageHeader>
 
-    <OperationContextBar :show-value="true" />
-
-    <el-steps :active="step - 1" align-center class="flow-steps" finish-status="success">
-      <el-step title="划定研判范围" @click="goStep(1)" />
-      <el-step title="拉数与口径" @click="goStep(2)" />
-      <el-step title="市场洞察" @click="goStep(3)" />
-      <el-step title="研判报告" @click="goStep(4)" />
-      <el-step title="用于立项" @click="goStep(5)" />
-    </el-steps>
+    <BusinessFlowNav
+      :active="step"
+      :steps="['划定研判范围', '拉数与口径', '市场洞察', '研判报告', '用于立项']"
+      @select="goStep"
+    />
 
     <!-- Step 1: 范围 -->
     <div v-show="step === 1" class="step-panel">
@@ -535,11 +531,6 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
-.flow-steps {
-  margin-bottom: 20px;
-  cursor: pointer;
-}
-
 .step-panel {
   margin-bottom: 16px;
 }
