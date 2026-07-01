@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+*.local
+.vite
+.idea
+
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
