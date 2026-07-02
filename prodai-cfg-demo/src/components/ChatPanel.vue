@@ -8,6 +8,7 @@ const props = defineProps({
   currentSkill: String,
   skillConfig: Object,
   inputPlaceholder: String,
+  mobileHidden: { type: Boolean, default: false },
 })
 
 const messagesEnd = ref(null)
@@ -44,7 +45,7 @@ function onKeydown(e) {
 </script>
 
 <template>
-  <section class="chat-container" :class="{ split: mode === 'split' }">
+  <section class="chat-container" :class="{ split: mode === 'split', 'mobile-hidden': mobileHidden }">
     <div class="messages" role="log" aria-live="polite">
       <div
         v-for="msg in messages"
@@ -150,9 +151,9 @@ function onKeydown(e) {
 }
 
 .chat-container.split {
-  flex: 0.42;
-  min-width: 320px;
-  border-right: 1px solid var(--border);
+  flex: 0.4;
+  min-width: 300px;
+  border-right: 1px solid var(--border-color);
 }
 
 .messages {
@@ -205,8 +206,7 @@ function onKeydown(e) {
 }
 
 .message.ai .message-bubble {
-  background: var(--ai-bubble);
-  border: 1px solid rgba(14, 165, 233, 0.15);
+  background: var(--ai-bg);
   border-top-left-radius: 4px;
 }
 
@@ -439,5 +439,53 @@ function onKeydown(e) {
 
 .send-btn:hover {
   background: var(--primary-hover);
+}
+
+@media (max-width: 767px) {
+  .chat-container.split {
+    flex: 1;
+    min-width: 0;
+    border-right: none;
+  }
+
+  .chat-container.mobile-hidden {
+    display: none !important;
+  }
+
+  .messages {
+    padding: 14px 12px;
+  }
+
+  .message-content {
+    max-width: 92%;
+  }
+
+  .welcome-cards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .welcome-card {
+    min-height: 44px;
+  }
+
+  .query-actions {
+    flex-direction: column;
+  }
+
+  .input-area {
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .input-field {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .input-btn {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
 }
 </style>

@@ -1,9 +1,11 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import AppHeader from './components/AppHeader.vue'
 import ChatPanel from './components/ChatPanel.vue'
 import ConfigPanel from './components/ConfigPanel.vue'
+import MobilePaneBar from './components/MobilePaneBar.vue'
 import SlidePanel from './components/SlidePanel.vue'
+import { useMobileLayout } from './composables/useMobileLayout.js'
 import ProductListItems from './components/ProductListItems.vue'
 import { useAppState } from './composables/useAppState.js'
 import { mockProducts } from './data/mockData.js'
@@ -49,6 +51,19 @@ const {
   showToast,
 } = useAppState()
 
+const { isMobile, mobilePane, showChatOnMobile, showConfigOnMobile } = useMobileLayout(mode)
+
+const mobileProductLabel = computed(() => {
+  const name = currentProduct.value?.name
+  if (!name) return '未选择'
+  return name.length > 8 ? `${name.slice(0, 8)}…` : name
+})
+
+function onMobilePaneSwitch(pane) {
+  if (pane === 'chat') showChatOnMobile()
+  else showConfigOnMobile()
+}
+
 function onFilePick() {
   fileInput.value?.click()
 }
@@ -72,15 +87,30 @@ function onSelectFromList(id) {
 function onEditFromList(id) {
   showProductEditor(id)
   activeTab.value = 'base'
+  showConfigOnMobile()
+}
+
+function onAuditContentClick(e) {
+  if (e.target.closest('.audit-close-btn')) hideAuditPanel()
 }
 </script>
 
 <template>
   <AppHeader :product-count="products.length" @open-product-list="showProductPanel = true" />
 
-  <main class="main-container">
+  <main
+    class="main-container"
+    :class="{
+      'is-mobile': isMobile,
+      'pane-chat': isMobile && mobilePane === 'chat',
+      'pane-config': isMobile && mobilePane === 'config',
+      'has-split': mode === 'split',
+    }"
+  >
     <ChatPanel
+      class="main-chat"
       :mode="mode"
+      :mobile-hidden="isMobile && mobilePane === 'config'"
       :messages="messages"
       v-model:chat-input="chatInput"
       :current-skill="currentSkill"
@@ -90,12 +120,20 @@ function onEditFromList(id) {
       @remove-skill="removeSkill"
       @send="sendMessage"
       @file-upload="onFilePick"
-      @prepare-product="prepareProduct"
+      @prepare-product="
+        (i) => {
+          prepareProduct(i)
+          showConfigOnMobile()
+        }
+      "
       @view-product="onViewMock"
     />
 
     <ConfigPanel
+      class="main-config"
       :visible="mode === 'split'"
+      :mobile-hidden="isMobile && mobilePane === 'chat'"
+      :is-mobile="isMobile"
       :current-product="currentProduct"
       :audit-status="auditStatus"
       :is-modified="isModified"
@@ -114,8 +152,16 @@ function onEditFromList(id) {
       @save-draft="saveDraft"
       @audit="runAudit"
       @submit="showSubmitModal = true"
+      @back-to-chat="showChatOnMobile"
     />
   </main>
+
+  <MobilePaneBar
+    v-if="isMobile && mode === 'split'"
+    :pane="mobilePane"
+    :product-label="mobileProductLabel"
+    @switch="onMobilePaneSwitch"
+  />
 
   <input
     ref="fileInput"
@@ -130,6 +176,7 @@ function onEditFromList(id) {
     title="商品列表"
     icon="fa-list"
     :count="products.length"
+    :full-screen="isMobile"
     @close="showProductPanel = false"
   >
     <ProductListItems
@@ -139,6 +186,7 @@ function onEditFromList(id) {
         (id) => {
           selectProduct(id)
           showProductPanel = false
+          showConfigOnMobile()
         }
       "
       @copy="copyProduct"
@@ -151,12 +199,11 @@ function onEditFromList(id) {
     :show="showAuditPanel"
     title="智能稽核"
     icon="fa-clipboard-list"
+    :width="isMobile ? '100%' : '400px'"
+    :full-screen="isMobile"
     @close="hideAuditPanel"
   >
-    <div class="audit-content" v-html="auditContentHtml" />
-    <div v-if="auditContentHtml && !auditContentHtml.includes('audit-item')" class="audit-loading">
-      <div class="loading-dots"><span /><span /><span /></div>
-    </div>
+    <div class="audit-content" v-html="auditContentHtml" @click="onAuditContentClick" />
   </SlidePanel>
 
   <Teleport to="body">
@@ -196,6 +243,19 @@ function onEditFromList(id) {
   min-height: 0;
 }
 
+@media (max-width: 767px) {
+  .main-container.is-mobile {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .main-container.is-mobile.has-split .main-chat,
+  .main-container.is-mobile.has-split .main-config {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -217,6 +277,9 @@ function onEditFromList(id) {
 
 .audit-content :deep(.audit-item.error) {
   background: var(--error-bg);
+}
+.audit-content :deep(.audit-item.warning) {
+  background: var(--warning-bg);
 }
 .audit-content :deep(.audit-item.success) {
   background: var(--success-bg);
@@ -383,5 +446,25 @@ function onEditFromList(id) {
 .toast.show {
   transform: translateX(-50%) translateY(0);
   opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .modal {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .modal-content {
+    max-width: 100%;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    margin-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .toast {
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
 }
 </style>

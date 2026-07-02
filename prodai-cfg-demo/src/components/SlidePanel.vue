@@ -1,9 +1,11 @@
 <script setup>
-defineProps({
+const props = defineProps({
   show: Boolean,
   title: String,
   icon: { type: String, default: 'fa-list' },
   count: { type: Number, default: null },
+  width: { type: String, default: '500px' },
+  fullScreen: { type: Boolean, default: false },
 })
 defineEmits(['close'])
 </script>
@@ -11,7 +13,13 @@ defineEmits(['close'])
 <template>
   <Teleport to="body">
     <div class="overlay" :class="{ show }" @click="$emit('close')" />
-    <aside class="panel" :class="{ show }" role="dialog" :aria-hidden="!show">
+    <aside
+      class="panel"
+      :class="{ show, 'panel-full': fullScreen }"
+      :style="fullScreen ? undefined : { width: props.width }"
+      role="dialog"
+      :aria-hidden="!show"
+    >
       <header class="panel-header">
         <h3>
           <i :class="`fa-solid ${icon}`" />
@@ -63,6 +71,15 @@ defineEmits(['close'])
 
 .panel.show {
   transform: translateX(0);
+}
+
+.panel.panel-full {
+  width: 100% !important;
+  max-width: 100vw;
+  height: 100%;
+  height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .panel-header {

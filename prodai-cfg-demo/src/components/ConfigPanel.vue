@@ -2,8 +2,10 @@
 import ConfigForm from './ConfigForm.vue'
 import ProductListItems from './ProductListItems.vue'
 
-const props = defineProps({
+defineProps({
   visible: Boolean,
+  mobileHidden: { type: Boolean, default: false },
+  isMobile: { type: Boolean, default: false },
   currentProduct: Object,
   auditStatus: String,
   isModified: Boolean,
@@ -18,6 +20,7 @@ const props = defineProps({
 const emit = defineEmits([
   'update:activeTab',
   'back-from-list',
+  'back-to-chat',
   'select-product',
   'copy',
   'edit',
@@ -49,11 +52,20 @@ const auditText = {
 </script>
 
 <template>
-  <aside v-show="visible" class="config-container">
+  <aside v-show="visible" class="config-container" :class="{ 'mobile-hidden': mobileHidden }">
     <template v-if="!showProductListView">
       <div class="config-header">
+        <button
+          v-if="isMobile"
+          type="button"
+          class="mobile-back-chat"
+          aria-label="返回对话"
+          @click="emit('back-to-chat')"
+        >
+          <i class="fa-solid fa-arrow-left" /> 对话
+        </button>
         <div class="scheme-info">
-          <span class="scheme-name">{{ currentProduct?.name || '未选择商品' }}</span>
+          <span class="scheme-name">{{ currentProduct?.name || '暑期促销活动方案' }}</span>
           <span class="template-badge">个人主资费</span>
           <span class="status-tag" :class="auditClass[auditStatus]">{{ auditText[auditStatus] }}</span>
           <div v-if="isModified" class="draft-indicator">
@@ -125,7 +137,7 @@ const auditText = {
 
 <style scoped>
 .config-container {
-  flex: 0.58;
+  flex: 0.6;
   background: var(--surface-muted);
   display: flex;
   flex-direction: column;
@@ -344,5 +356,113 @@ const auditText = {
 .back-btn:hover {
   border-color: var(--primary);
   color: var(--primary);
+}
+
+.mobile-back-chat {
+  display: none;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  color: var(--primary);
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+@media (max-width: 767px) {
+  .config-container {
+    flex: 1 !important;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .config-container.mobile-hidden {
+    display: none !important;
+  }
+
+  .mobile-back-chat {
+    display: inline-flex;
+  }
+
+  .config-header {
+    padding: 12px 14px;
+  }
+
+  .scheme-name {
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    padding: 0 8px;
+    scrollbar-width: none;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    flex-shrink: 0;
+    padding: 12px 14px;
+    font-size: 0.8125rem;
+  }
+
+  .form-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 12px 10px 16px;
+  }
+
+  .config-header,
+  .tabs,
+  .config-footer {
+    flex-shrink: 0;
+  }
+
+  .config-footer {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .footer-left {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .footer-btn,
+  .btn-submit {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .product-list-view {
+    padding: 14px 12px;
+  }
+
+  .product-list-view-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .back-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
 }
 </style>

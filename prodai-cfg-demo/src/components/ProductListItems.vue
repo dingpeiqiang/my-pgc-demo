@@ -194,4 +194,22 @@ function statusMeta(p) {
   background: var(--error);
   color: white;
 }
+
+@media (max-width: 767px) {
+  .list-item {
+    padding: 14px 12px;
+  }
+
+  .list-item-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .list-action-btn {
+    justify-content: center;
+    min-height: 44px;
+    font-size: 0.8125rem;
+    padding: 10px 12px;
+  }
+}
 </style>
